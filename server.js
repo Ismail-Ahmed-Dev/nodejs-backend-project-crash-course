@@ -22,6 +22,12 @@ app.use(express.json());
 
 // ================ ARTICLE EndPoint ====================
 
+app.get("/", (req, res) => {
+  res.send(
+    "Welcom in my first backend project : please add {showArticles} in URL to Show All Articles",
+  );
+});
+
 app.post("/article", async (req, res) => {
   const newArticle = new Article();
   const artTitle = req.body.articleTitle;
